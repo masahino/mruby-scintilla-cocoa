@@ -1,7 +1,7 @@
 MRuby::Gem::Specification.new('mruby-scintilla-cocoa') do |spec|
   spec.license = 'MIT'
   spec.authors = 'masahino'
-  spec.version = '5.6.7'
+  spec.version = '5.6.8'
 
   raise 'mruby-scintilla-cocoa supports macOS only' unless RUBY_PLATFORM.include?('darwin')
 
@@ -11,13 +11,13 @@ MRuby::Gem::Specification.new('mruby-scintilla-cocoa') do |spec|
   require 'open-uri'
   require 'shellwords'
 
-  scintilla_version = '567'
+  scintilla_version = '568'
   archive_url = "https://www.scintilla.org/scintilla#{scintilla_version}.tgz"
-  source_root = "#{build_dir}/scintilla"
+  source_root = "#{build_dir}/scintilla-#{scintilla_version}"
   source_dir = "#{source_root}/scintilla"
   cocoa_dir = "#{source_dir}/cocoa"
   header = "#{cocoa_dir}/ScintillaView.h"
-  framework_dir = "#{build_dir}/framework"
+  framework_dir = "#{build_dir}/framework-#{scintilla_version}"
   framework = "#{framework_dir}/Release/Scintilla.framework"
 
   file header do
